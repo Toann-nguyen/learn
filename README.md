@@ -54,3 +54,23 @@ Service: UserService@getAllUsers voi filters
 Model: User quey filters va pagination
 Resource: UserCollection transform response
 Response: JSON voi paginated user list
+
+-- Tai sao khi co Resource roi ma lai co them Collection nua
+
+UserResource khi list don gian
+UserCollection khi muon them meta/phan trang/links
+
+--
+
+\*\* Ki thuat them Dependency Injection (DI)
+public function \_\_construct(UserService $userService)
+{
+$this->userService = $userService;
+
+        // Apply middleware
+        $this->middleware('auth:sanctum');
+        $this->middleware('check.user.status');
+        $this->middleware('check.user.role:admin,manager')->except(['show', 'index']);
+    }
+
+--mock end rules()
