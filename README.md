@@ -219,7 +219,7 @@ classDiagram
     UserService --> User
     User --> DB
 
-
+```
 Model
 Muc dich: Dai dien cho bang User trong database
 Chuc nang: Dinh nghia realtionships (quan he) voi cac bang khac
